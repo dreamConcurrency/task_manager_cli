@@ -3,10 +3,10 @@ use std::io::{BufWriter, Read, Write};
 
 use crate::task::TaskList;
 
-pub fn save_tasks(tasks: &TaskList) -> Result<(), Box<dyn std::error::Error>> {
-    let file_path = "tasks.json";
+const FILE_PATH: &str = "tasks.json";
 
-    let write_file = File::create(file_path)?;
+pub fn save_tasks(tasks: &TaskList) -> Result<(), Box<dyn std::error::Error>> {
+    let write_file = File::create(FILE_PATH)?;
     let mut writer = BufWriter::new(write_file);
 
     let json_string = serde_json::to_string_pretty(tasks)?;
@@ -18,9 +18,7 @@ pub fn save_tasks(tasks: &TaskList) -> Result<(), Box<dyn std::error::Error>> {
 }
 
 pub fn read_tasks() -> Result<TaskList, Box<dyn std::error::Error>> {
-    let file_path = "tasks.json";
-
-    let read_file = File::open(file_path);
+    let read_file = File::open(FILE_PATH);
     let mut contents = String::new();
 
     read_file?.read_to_string(&mut contents)?;
