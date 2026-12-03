@@ -44,15 +44,16 @@ impl TaskList {
     }
 
     pub fn show_tasks(&self) {
-        let mut num = 1;
         println!("\n=== ALL TASKS ===");
 
-        for (_, task) in self.0.iter().enumerate() {
+        for (index, task) in self.0.iter().enumerate() {
             println!(
                 "{}. Title: {}, Description: {}, Completed: {}",
-                num, task.title, task.description, task.is_completed
+                index + 1,
+                task.title,
+                task.description,
+                task.is_completed
             );
-            num += 1;
         }
     }
 

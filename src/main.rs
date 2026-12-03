@@ -26,17 +26,11 @@ fn main() {
         match user_choice {
             1 => {
                 let task = Task::create_task();
-                TaskList::add_to_list(&mut tasks, task);
+                tasks.add_to_list(task);
             }
-            2 => {
-                TaskList::show_tasks(&tasks);
-            }
-            3 => {
-                TaskList::update_task(&mut tasks);
-            }
-            4 => {
-                TaskList::delete_task(&mut tasks);
-            }
+            2 => tasks.show_tasks(),
+            3 => tasks.update_task(),
+            4 => tasks.delete_task(),
             5 => break,
             _ => println!("Invalid choice! Try again!"),
         }
