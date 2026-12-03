@@ -1,0 +1,7 @@
+[
+  {
+    "title": "Fix TODO Cli app",
+    "description": "error handling, particular class for Vec of taksas",
+    "is_completed": false
+  }
+]
