@@ -1,17 +1,16 @@
+use crate::task::{Task, TaskList};
 use crate::user_io::read_user_input;
 
-pub mod crud;
 pub mod save;
 pub mod task;
 pub mod user_io;
 
-use crate::crud::{create_task, delete_task, show_tasks, update_task};
-use crate::save::{read_tasks, save_tasks};
+use crate::save::read_tasks;
 
 fn main() {
     let mut tasks = match read_tasks() {
         Ok(file) => file,
-        Err(_) => Vec::new(),
+        Err(_) => TaskList::new(),
     };
 
     loop {
@@ -26,20 +25,17 @@ fn main() {
 
         match user_choice {
             1 => {
-                let task = create_task();
-                tasks.push(task);
-                let _ = save_tasks(&tasks);
+                let task = Task::create_task();
+                TaskList::add_to_list(&mut tasks, task);
             }
             2 => {
-                show_tasks(&tasks);
+                TaskList::show_tasks(&tasks);
             }
             3 => {
-                update_task(&mut tasks);
-                let _ = save_tasks(&tasks);
+                TaskList::update_task(&mut tasks);
             }
             4 => {
-                delete_task(&mut tasks);
-                let _ = save_tasks(&tasks);
+                TaskList::delete_task(&mut tasks);
             }
             5 => break,
             _ => println!("Invalid choice! Try again!"),

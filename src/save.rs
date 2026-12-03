@@ -1,9 +1,9 @@
 use std::fs::File;
 use std::io::{BufWriter, Read, Write};
 
-use crate::task::Task;
+use crate::task::TaskList;
 
-pub fn save_tasks(tasks: &Vec<Task>) -> Result<(), Box<dyn std::error::Error>> {
+pub fn save_tasks(tasks: &TaskList) -> Result<(), Box<dyn std::error::Error>> {
     let file_path = "tasks.json";
 
     let write_file = File::create(file_path)?;
@@ -17,7 +17,7 @@ pub fn save_tasks(tasks: &Vec<Task>) -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-pub fn read_tasks() -> Result<Vec<Task>, Box<dyn std::error::Error>> {
+pub fn read_tasks() -> Result<TaskList, Box<dyn std::error::Error>> {
     let file_path = "tasks.json";
 
     let read_file = File::open(file_path);
