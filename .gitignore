@@ -17,3 +17,4 @@ Cargo.lock.log
 *.log
 
 .tasks.json
+.tasks_backup.json

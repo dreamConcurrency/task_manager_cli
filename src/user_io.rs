@@ -1,4 +1,4 @@
-use std::io::{ self, Write};
+use std::io::{self, Write};
 
 pub fn read_user_input(prompt: &str) -> u8 {
     loop {
@@ -8,7 +8,7 @@ pub fn read_user_input(prompt: &str) -> u8 {
         let mut user_input = String::new();
         if io::stdin().read_line(&mut user_input).is_err() {
             println!("Error reading input, please try again!");
-            continue
+            continue;
         };
 
         match user_input.trim().parse::<u8>() {
@@ -16,36 +16,17 @@ pub fn read_user_input(prompt: &str) -> u8 {
             Err(_) => println!("Error! Invalid input!"),
         }
     }
-} 
-
-pub fn read_title_input(prompt: &str) -> String {
-    loop {
-        print!("{}", prompt);
-        io::stdout().flush().unwrap();
-
-        let mut user_input = String::new();
-
-        io::stdin().read_line(&mut user_input).expect("Invalid input");
-
-        match user_input.trim().parse::<String>() {
-            Ok(title) => return title,
-            Err(_) => println!("Error! Invalid input!"),
-        }
-    }
 }
 
-pub fn read_description_input(prompt: &str) -> String {
-    loop {
-        print!("{}", prompt);
-        io::stdout().flush().unwrap();
+pub fn read_string_input(prompt: &str) -> String {
+    print!("{}", prompt);
+    io::stdout().flush().unwrap();
 
-        let mut user_input = String::new();
+    let mut user_input = String::new();
 
-        io::stdin().read_line(&mut user_input).expect("Invalid input");
+    io::stdin()
+        .read_line(&mut user_input)
+        .expect("Invalid input");
 
-        match user_input.trim().parse::<String>() {
-            Ok(description) => return description,
-            Err(_) => println!("Error! Invalid input!"),
-        }
-    }
+    user_input.trim().to_string()
 }

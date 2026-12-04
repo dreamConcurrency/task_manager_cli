@@ -5,16 +5,21 @@ pub mod save;
 pub mod task;
 pub mod user_io;
 
-use crate::save::read_tasks;
+use crate::save::{read_tasks, save_tasks};
 
 fn main() {
+    println!("Task manager - for your quick notes\n");
     let mut tasks = match read_tasks() {
-        Ok(file) => file,
-        Err(_) => TaskList::new(),
+        Ok(tasks) => tasks,
+        Err(_) => {
+            println!("Save file is broken or doesn't exist\nNew save file was created");
+            let _ = std::fs::rename("tasks.json", "tasks_backup.json");
+            TaskList::new()
+        },
     };
 
     loop {
-        println!("\n=== Task manager ===\n");
+        println!("\n=== Main Menu ===\n");
         println!("1 - create task");
         println!("2 - show task(s)");
         println!("3 - complete task");
@@ -35,4 +40,6 @@ fn main() {
             _ => println!("Invalid choice! Try again!"),
         }
     }
+
+    let _ = save_tasks(&tasks);
 }

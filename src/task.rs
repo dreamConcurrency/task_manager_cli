@@ -1,5 +1,5 @@
 use crate::save::save_tasks;
-use crate::user_io::{read_description_input, read_title_input, read_user_input};
+use crate::user_io::{read_string_input, read_user_input};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -19,8 +19,8 @@ impl Task {
     }
 
     pub fn create_task() -> Task {
-        let title = read_title_input("Enter a title of your new task: ");
-        let description = read_description_input("Enter a description of your new task: ");
+        let title = read_string_input("Enter a title of your new task: ");
+        let description = read_string_input("Enter a description of your new task: ");
         let new_task: Task = Task::new(title, description);
         println!(
             "Task was created! Title: {}, Description: {}, Completed: {}",
