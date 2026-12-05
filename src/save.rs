@@ -17,7 +17,7 @@ pub fn save_tasks(tasks: &TaskList) -> Result<()> {
     writer.write_all(json_string.as_bytes())?;
     writer.flush().context("Error!")?;
 
-    println!("Data saved");
+    //println!("Data saved");
     Ok(())
 }
 

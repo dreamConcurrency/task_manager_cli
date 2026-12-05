@@ -12,8 +12,8 @@ pub struct Task {
 impl Task {
     pub fn new(title: String, description: String) -> Task {
         Task {
-            title: title,
-            description: description,
+            title,
+            description,
             is_completed: false,
         }
     }
@@ -67,16 +67,17 @@ impl TaskList {
 
     pub fn update_status_task(&mut self) {
         let update_user_choice = read_user_input("Enter the number of task's status you want to update: ");
-        let index = usize::from(update_user_choice) - 1;
+        let Some(index) = usize::from(update_user_choice).checked_sub(1) else {
+            println!("\nInvalid chocie! Try again!");
+            return;
+        }; 
 
         if index < self.0.len() {
             let task = &mut self.0[index];
-            if task.is_completed {
-                task.is_completed = false;
-            } else {
-                task.is_completed = true;
-            }
-            println!("Task was updated!");
+            task.is_completed = !task.is_completed; 
+            println!("\nTask was updated!");
+        } else if index > self.0.len() {
+            println!("\nTask wasn't found or doesn't exist!")
         }
 
         let _ = save_tasks(self);
@@ -84,11 +85,16 @@ impl TaskList {
 
     pub fn delete_task(&mut self) {
         let delete_user_choice = read_user_input("Enter the number of task you want to delete: ");
-        let index = usize::from(delete_user_choice) - 1;
+        let Some(index) = usize::from(delete_user_choice).checked_sub(1) else {
+            println!("\nInvalid choice! Try again!");
+            return;
+        };
 
         if index < self.0.len() {
             let _ = &self.0.remove(index);
-            println!("Task was deleted!");
+            println!("\nTask was deleted!");
+        } else if index > self.0.len() {
+            println!("\nTask wasn't found or doesn't exist!")
         }
 
         let _ = save_tasks(self);
