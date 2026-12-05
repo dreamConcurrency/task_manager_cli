@@ -19,14 +19,22 @@ impl Task {
     }
 
     pub fn create_task() -> Task {
-        let title = read_string_input("Enter a title of your new task: ");
-        let description = read_string_input("Enter a description of your new task: ");
-        let new_task: Task = Task::new(title, description);
-        println!(
-            "Task was created! Title: {}, Description: {}, Completed: {}",
-            new_task.title, new_task.description, new_task.is_completed
-        );
-        new_task
+        loop {
+            let title = read_string_input("Enter a title of your new task: ");
+            if title.is_empty() {
+                println!("Title cannot be empty! Try again!");
+                continue;
+            }
+            let description = read_string_input("Enter a description of your new task: ");
+            if description.is_empty() {
+                println!("Description cannot be empty! Try again!");
+                continue;
+            }
+
+            let new_task: Task = Task::new(title, description);
+            println!("Task was created! Title: {}, Description: {}, Completed: {}",new_task.title, new_task.description, new_task.is_completed);
+            return new_task;
+        }
     }
 }
 
@@ -57,13 +65,17 @@ impl TaskList {
         }
     }
 
-    pub fn update_task(&mut self) {
-        let update_user_choice = read_user_input("Enter the number of task you want to update: ");
+    pub fn update_status_task(&mut self) {
+        let update_user_choice = read_user_input("Enter the number of task's status you want to update: ");
         let index = usize::from(update_user_choice) - 1;
 
         if index < self.0.len() {
             let task = &mut self.0[index];
-            task.is_completed = true;
+            if task.is_completed {
+                task.is_completed = false;
+            } else {
+                task.is_completed = true;
+            }
             println!("Task was updated!");
         }
 
