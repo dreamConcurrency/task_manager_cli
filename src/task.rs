@@ -76,7 +76,7 @@ impl TaskList {
             let task = &mut self.0[index];
             task.is_completed = !task.is_completed; 
             println!("\nTask was updated!");
-        } else if index > self.0.len() {
+        } else {
             println!("\nTask wasn't found or doesn't exist!")
         }
 
@@ -93,7 +93,7 @@ impl TaskList {
         if index < self.0.len() {
             let _ = &self.0.remove(index);
             println!("\nTask was deleted!");
-        } else if index > self.0.len() {
+        } else {
             println!("\nTask wasn't found or doesn't exist!")
         }
 
